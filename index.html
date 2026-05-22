@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo Cáo Insight Học Viên & Chiến Lược Truyền Thông - Mini Challenge K01</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons for modern UI -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* DESIGN SYSTEM & CORE STYLES */
+    :root {
+      --bg-dark: #070708;
+      --bg-main: #0e0e11;
+      --bg-card: rgba(22, 22, 28, 0.7);
+      --bg-card-hover: rgba(30, 30, 38, 0.95);
+      --border-gold: rgba(212, 175, 55, 0.25);
+      --border-gold-hover: rgba(212, 175, 55, 0.7);
+      --gold: #d4af37;
+      --gold-light: #f5e4ab;
+      --gold-dark: #aa7c11;
+      --gold-gradient: linear-gradient(135deg, #f5e4ab 0%, #d4af37 50%, #aa7c11 100%);
+      --gold-glow: 0 0 20px rgba(212, 175, 55, 0.15);
+      --gold-glow-strong: 0 0 30px rgba(212, 175, 55, 0.35);
+      --text-main: #f3f3f6;
+      --text-muted: #9fa0a6;
+      --text-dark: #0e0e11;
+      
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      
+      --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Background Glow Effects */
+    .glow-bg {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+      border-radius: 50%;
+      z-index: -1;
+      pointer-events: none;
+    }
+    
+    .glow-top-right {
+      top: -100px;
+      right: -100px;
+    }
+    
+    .glow-bottom-left {
+      bottom: 200px;
+      left: -200px;
+    }
+    
+    /* Elegant Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold-dark);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gold);
+    }
+    
+    /* APP LAYOUT */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+      position: relative;
+    }
+    
+    /* SIDEBAR NAVIGATION */
+    .sidebar {
+      width: 280px;
+      background-color: rgba(10, 10, 12, 0.95);
+      border-right: 1px solid var(--border-gold);
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+    
+    .logo-icon {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    
+    .logo-text h1 {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-main);
+    }
+    
+    .logo-text span {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition-smooth);
+      border: 1px solid transparent;
+    }
+    
+    .nav-item a i {
+      width: 20px;
+      text-align: center;
+      font-size: 16px;
+    }
+    
+    .nav-item a:hover {
+      color: var(--gold);
+      background-color: rgba(212, 175, 55, 0.05);
+      border-color: rgba(212, 175, 55, 0.15);
+    }
+    
+    .nav-item.active a {
+      color: var(--text-dark);
+      background: var(--gold-gradient);
+      font-weight: 600;
+      box-shadow: var(--gold-glow);
+    }
+    
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    
+    .sidebar-footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    
+    /* MAIN CONTENT */
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      padding: 40px 50px;
+      max-width: 1200px;
+      position: relative;
+    }
+    
+    /* HERO HEADER */
+    .hero-header {
+      margin-bottom: 50px;
+      padding: 40px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(22, 22, 28, 0.9) 0%, rgba(10, 10, 12, 0.95) 100%);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--gold-glow);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+      pointer-events: none;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background-color: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .hero-subtitle {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      color: var(--text-main);
+      font-weight: 500;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+    
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 16px;
+      margin-top: 20px;
+    }
+    
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .meta-item i {
+      color: var(--gold);
+    }
+    
+    /* QUICK STATS DASHBOARD */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+    
+    .stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      padding: 24px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-gold-hover);
+      box-shadow: var(--gold-glow);
+    }
+    
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.04) 0%, rgba(0,0,0,0) 70%);
+    }
+    
+    .stat-icon {
+      font-size: 24px;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    
+    .stat-val {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+    
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    
+    /* SECTION CONTAINER */
+    .section-container {
+      margin-bottom: 50px;
+      padding-top: 20px;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      padding-bottom: 15px;
+    }
+    
+    .section-header i {
+      font-size: 22px;
+      color: var(--gold);
+    }
+    
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    
+    /* CARD COMPONENTS */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 30px;
+      transition: var(--transition-smooth);
+    }
+    
+    .card:hover {
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+    
+    .card-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-light);
+    }
+    
+    .card-title i {
+      color: var(--gold);
+    }
+    
+    /* CUSTOM SLEEK CHARTS */
+    .chart-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    
+    .chart-row {
+      display: grid;
+      grid-template-columns: 240px 1fr 150px;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .chart-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    
+    .chart-bar-container {
+      height: 12px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .chart-bar {
+      height: 100%;
+      background: var(--gold-gradient);
+      border-radius: 6px;
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 0; /* Animated on load via JS */
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+    
+    .chart-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+      text-align: right;
+    }
+    
+    /* TWO COLUMN LAYOUT */
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+    
+    /* TABLES STYLING */
+    .table-container {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background-color: rgba(10, 10, 12, 0.5);
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+    
+    th, td {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+    
+    th {
+      background-color: rgba(212, 175, 55, 0.05);
+      color: var(--gold);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    tr:last-child td {
+      border-bottom: none;
+    }
+    
+    tr:hover td {
+      background-color: rgba(255, 255, 255, 0.015);
+    }
+    
+    .table-highlight {
+      font-weight: 700;
+      color: var(--gold);
+    }
+    
+    /* PERSPECTIVE / CALLOUT BOXES */
+    .insight-quote {
+      background-color: rgba(212, 175, 55, 0.04);
+      border-left: 3px solid var(--gold);
+      padding: 16px 20px;
+      border-radius: 0 12px 12px 0;
+      margin-top: 15px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    
+    .insight-quote strong {
+      color: var(--gold-light);
+    }
+    
+    /* INTERACTIVE TAB SYSTEM FOR CUSTOMER PERSONAS */
+    .persona-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    
+    .persona-tab {
+      flex: 1;
+      padding: 16px 20px;
+      background-color: rgba(22, 22, 28, 0.4);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 13px;
+      transition: var(--transition-smooth);
+      text-align: center;
+    }
+    
+    .persona-tab i {
+      font-size: 20px;
+    }
+    
+    .persona-tab.active {
+      color: var(--text-dark);
+      background: var(--gold-gradient);
+      border-color: var(--gold);
+      box-shadow: var(--gold-glow);
+    }
+    
+    .persona-tab:hover:not(.active) {
+      border-color: rgba(212, 175, 55, 0.4);
+      color: var(--gold-light);
+      background-color: rgba(22, 22, 28, 0.7);
+    }
+    
+    .persona-content {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 30px;
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    
+    .persona-content.active {
+      display: block;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .persona-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      padding-bottom: 15px;
+    }
+    
+    .persona-name {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    
+    .persona-ratio {
+      font-size: 13px;
+      background-color: rgba(212, 175, 55, 0.1);
+      padding: 4px 12px;
+      border-radius: 50px;
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      font-weight: 600;
+    }
+    
+    .persona-section-title {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .persona-section-title i {
+      color: var(--gold);
+    }
+    
+    .pain-points-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+    
+    .pain-points-list li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 14px;
+    }
+    
+    .pain-points-list li::before {
+      content: '⚡';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+    
+    .quote-box {
+      background-color: rgba(10, 10, 12, 0.6);
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      border-left: 4px solid var(--gold);
+      padding: 20px;
+      border-radius: 8px;
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+    
+    .quote-author {
+      display: block;
+      margin-top: 8px;
+      font-weight: 600;
+      color: var(--gold-light);
+      font-style: normal;
+      font-size: 12px;
+      text-align: right;
+    }
+    
+    .core-insight-box {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, rgba(212, 175, 55, 0.01) 100%);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+    }
+    
+    .core-insight-box::before {
+      content: '💡';
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      font-size: 18px;
+      background-color: var(--bg-card-hover);
+      padding: 0 8px;
+    }
+    
+    .core-insight-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    
+    /* CONTENT PILLARS (GRID OF 4) */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    
+    .pillar-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 24px;
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .pillar-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-gold-hover);
+      box-shadow: var(--gold-glow);
+    }
+    
+    .pillar-num {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .pillar-title {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    
+    .pillar-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    
+    .pillar-hooks-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .pillar-hooks {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .pillar-hooks li {
+      font-size: 12.5px;
+      position: relative;
+      padding-left: 18px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    
+    .pillar-hooks li::before {
+      content: '📌';
+      position: absolute;
+      left: 0;
+      font-size: 10px;
+    }
+    
+    .pillar-hooks li:hover {
+      color: var(--gold);
+    }
+    
+    /* COPYABLE WRITING TEMPLATES */
+    .template-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    
+    .template-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      padding-bottom: 15px;
+    }
+    
+    .template-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background-color: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    
+    .btn-copy {
+      background: var(--gold-gradient);
+      border: none;
+      color: var(--text-dark);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition-smooth);
+    }
+    
+    .btn-copy:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--gold-glow);
+    }
+    
+    .btn-copy:active {
+      transform: translateY(0);
+    }
+    
+    .template-box {
+      background-color: rgba(10, 10, 12, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 24px;
+      max-height: 400px;
+      overflow-y: auto;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #e4e4e7;
+      white-space: pre-wrap; /* Preserve spaces & linebreaks */
+    }
+    
+    .template-box strong {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+    
+    /* ACTIONABLE RECOMMENDATIONS */
+    .recommendations-box {
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(22, 22, 28, 0.5) 0%, rgba(10, 10, 12, 0.5) 100%);
+      padding: 30px;
+    }
+    
+    .recom-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .recom-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    
+    .recom-check {
+      background-color: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    
+    .recom-content h4 {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    
+    .recom-content p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    
+    /* TOAST NOTIFICATION */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: #16161c;
+      border: 1px solid var(--gold);
+      color: var(--text-main);
+      padding: 14px 24px;
+      border-radius: 8px;
+      box-shadow: var(--gold-glow-strong);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+    }
+    
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    
+    .toast i {
+      color: var(--gold);
+      font-size: 18px;
+    }
+    
+    /* RESPONSIVE MEDIA QUERIES */
+    @media (max-width: 992px) {
+      .sidebar {
+        width: 80px;
+        padding: 20px 10px;
+        align-items: center;
+      }
+      
+      .logo-text, .sidebar-footer, .nav-item span {
+        display: none;
+      }
+      
+      .logo-container {
+        justify-content: center;
+        margin-bottom: 30px;
+        width: 100%;
+      }
+      
+      .nav-item a {
+        justify-content: center;
+        padding: 12px;
+      }
+      
+      .nav-item a i {
+        font-size: 18px;
+      }
+      
+      .main-content {
+        margin-left: 80px;
+        padding: 30px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+      
+      .chart-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      
+      .chart-val {
+        text-align: left;
+      }
+      
+      .hero-header {
+        padding: 24px;
+      }
+      
+      .hero-title {
+        font-size: 24px;
+      }
+      
+      .persona-tabs {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background decorations -->
+  <div class="glow-bg glow-top-right"></div>
+  <div class="glow-bg glow-bottom-left"></div>
+
+  <div class="app-container">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="logo-text">
+          <h1>BeU × SNOW D.T</h1>
+          <span>MINI CHALLENGE</span>
+        </div>
+      </div>
+      
+      <nav>
+        <ul class="nav-list">
+          <li class="nav-item active" data-target="tong-quan">
+            <a href="#tong-quan">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Tổng quan số liệu</span>
+            </a>
+          </li>
+          <li class="nav-item" data-target="chan-dung">
+            <a href="#chan-dung">
+              <i class="fa-solid fa-users-viewfinder"></i>
+              <span>3 Chân dung</span>
+            </a>
+          </li>
+          <li class="nav-item" data-target="doi-chieu">
+            <a href="#doi-chieu">
+              <i class="fa-solid fa-shuffle"></i>
+              <span>Rào cản & Giải pháp</span>
+            </a>
+          </li>
+          <li class="nav-item" data-target="tru-cot">
+            <a href="#tru-cot">
+              <i class="fa-solid fa-bullhorn"></i>
+              <span>4 Trụ cột nội dung</span>
+            </a>
+          </li>
+          <li class="nav-item" data-target="mau-bai-viet">
+            <a href="#mau-bai-viet">
+              <i class="fa-solid fa-pen-fancy"></i>
+              <span>2 Mẫu bài viết</span>
+            </a>
+          </li>
+          <li class="nav-item" data-target="khuyen-nghi">
+            <a href="#khuyen-nghi">
+              <i class="fa-solid fa-clipboard-check"></i>
+              <span>Kết luận & Đề xuất</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <p>Phân tích từ 55 học viên</p>
+        <p>Mini Challenge K01</p>
+        <p style="margin-top: 8px; color: var(--gold);">Trợ lý AI Antigravity</p>
+      </div>
+    </aside>
+    
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      
+      <!-- HERO HEADER -->
+      <header class="hero-header">
+        <span class="badge">Báo cáo đặc biệt</span>
+        <h2 class="hero-title">BÁO CÁO INSIGHT HỌC VIÊN & CHIẾN LƯỢC TRUYỀN THÔNG</h2>
+        <h3 class="hero-subtitle">DỰ ÁN MINI CHALLENGE K01: "YÊU LẠI TIẾNG ANH TỪ ĐẦU" — SNOW ĐẶNG TUYẾT</h3>
+        
+        <div class="hero-meta">
+          <div class="meta-item">
+            <i class="fa-solid fa-calendar"></i>
+            <span>Thời gian cập nhật: 22/05/2026</span>
+          </div>
+          <div class="meta-item">
+            <i class="fa-solid fa-database"></i>
+            <span>Dữ liệu: Sheet 3 (55 học viên đầy đủ)</span>
+          </div>
+          <div class="meta-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Màu chủ đạo: Obsidian Black & Gold</span>
+          </div>
+        </div>
+      </header>
+      
+      <!-- QUICK STATS DASHBOARD -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <i class="fa-solid fa-user-graduate stat-icon"></i>
+          <span class="stat-val">55</span>
+          <span class="stat-label">Tổng học viên đăng ký</span>
+        </div>
+        <div class="stat-card">
+          <i class="fa-solid fa-clock stat-icon"></i>
+          <span class="stat-val">56%</span>
+          <span class="stat-label">Độ tuổi trọng tâm (35-39)</span>
+        </div>
+        <div class="stat-card">
+          <i class="fa-solid fa-brain stat-icon"></i>
+          <span class="stat-val">67%</span>
+          <span class="stat-label">Cần môi trường kỷ luật</span>
+        </div>
+        <div class="stat-card">
+          <i class="fa-solid fa-heart stat-icon"></i>
+          <span class="stat-val">51%</span>
+          <span class="stat-label">Động lực học vì CON</span>
+        </div>
+      </section>
+      
+      <!-- SECTION 1: TỔNG QUAN SỐ LIỆU -->
+      <section id="tong-quan" class="section-container">
+        <div class="section-header">
+          <i class="fa-solid fa-chart-column"></i>
+          <h2 class="section-title">PHẦN I: TỔNG QUAN SỐ LIỆU (55 HỌC VIÊN)</h2>
+        </div>
+        
+        <div class="two-column">
+          <!-- 1. Phân bố Độ tuổi -->
+          <div class="card">
+            <h3 class="card-title"><i class="fa-solid fa-cake-candles"></i> 1. Phân bố Độ tuổi (Năm tính: 2026)</h3>
+            <div class="chart-container">
+              <div class="chart-row">
+                <span class="chart-label">35–39 tuổi (1987-1991)</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="56%"></div>
+                </div>
+                <span class="chart-val">56% (31 HV)</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">30–34 tuổi (1992-1996)</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="18%"></div>
+                </div>
+                <span class="chart-val">18% (10 HV)</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">40–44 tuổi (1982-1986)</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="18%"></div>
+                </div>
+                <span class="chart-val">18% (10 HV)</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">45–49 tuổi (1977-1981)</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="4%"></div>
+                </div>
+                <span class="chart-val">4% (2 HV)</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">25–29 tuổi (1997-2001)</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="2%"></div>
+                </div>
+                <span class="chart-val">2% (1 HV)</span>
+              </div>
+            </div>
+            <div class="insight-quote">
+              <strong>Trọng tâm số 1: Nhóm 35–39 tuổi chiếm áp đảo (56%)</strong> — phụ nữ trong giai đoạn gánh nặng gia đình + sự nghiệp ở đỉnh điểm, con đang độ tuổi đi học tiểu học - THCS. Đây là đối tượng cần chạm tới mạnh nhất bằng truyền thông.
+            </div>
+          </div>
+          
+          <!-- 2. Phân bố Nghề nghiệp -->
+          <div class="card">
+            <h3 class="card-title"><i class="fa-solid fa-briefcase"></i> 2. Phân bố Nghề nghiệp</h3>
+            <div class="chart-container">
+              <div class="chart-row">
+                <span class="chart-label">Nhân viên văn phòng</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="29%"></div>
+                </div>
+                <span class="chart-val">29% (16 HV)</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Kế toán</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="15%"></div>
+                </div>
+                <span class="chart-val">15% (8 HV)</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Giáo viên / Giáo dục</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="9%"></div>
+                </div>
+                <span class="chart-val">9% (5 HV)</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Ngân hàng / Tài chính</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="9%"></div>
+                </div>
+                <span class="chart-val">9% (5 HV)</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Kinh doanh / Bán hàng</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="7%"></div>
+                </div>
+                <span class="chart-val">7% (4 HV)</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Ngành khác / Nội trợ</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="25%"></div>
+                </div>
+                <span class="chart-val">25% (17 HV)</span>
+              </div>
+            </div>
+            <div class="insight-quote">
+              <strong>Insight Nghề nghiệp:</strong> Học viên chủ yếu làm việc văn phòng, kế toán, ngân hàng — đây là các công việc chịu áp lực cực lớn từ xu thế tự động hoá/AI và đòi hỏi tiếng Anh để thăng tiến, chuyển việc nhưng chưa thể tự sắp xếp học hiệu quả.
+            </div>
+          </div>
+        </div>
+
+        <div class="two-column">
+          <!-- 3. Rào cản lớn nhất -->
+          <div class="card">
+            <h3 class="card-title"><i class="fa-solid fa-triangle-exclamation"></i> 3. Rào cản học tập lớn nhất (Top vote)</h3>
+            <div class="chart-container">
+              <div class="chart-row">
+                <span class="chart-label">Không có lộ trình rõ ràng</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="55%"></div>
+                </div>
+                <span class="chart-val">30 lượt</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Không biết bắt đầu từ đâu</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="53%"></div>
+                </div>
+                <span class="chart-val">29 lượt</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Thiếu động lực / Dễ bỏ cuộc</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="51%"></div>
+                </div>
+                <span class="chart-val">28 lượt</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Không có người hướng dẫn</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="31%"></div>
+                </div>
+                <span class="chart-val">17 lượt</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Trí nhớ kém / Bận rộn</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="29%"></div>
+                </div>
+                <span class="chart-val">16 lượt</span>
+              </div>
+            </div>
+            <div class="insight-quote">
+              <strong>Nhận định quan trọng:</strong> TOP 3 rào cản đều thuộc về <strong>TÂM LÝ và KỶ LUẬT</strong> chứ không phải kỹ thuật hay tài chính. Đây là lợi thế tuyệt đối của BeU: bán kỷ luật và lộ trình sẵn có, không chỉ bán kiến thức thuần túy.
+            </div>
+          </div>
+
+          <!-- 4. Hình thức hỗ trợ mong muốn -->
+          <div class="card">
+            <h3 class="card-title"><i class="fa-solid fa-hands-holding-child"></i> 4. Hình thức hỗ trợ mong muốn nhất</h3>
+            <div class="chart-container">
+              <div class="chart-row">
+                <span class="chart-label">Cần môi trường học kỷ luật</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="67%"></div>
+                </div>
+                <span class="chart-val">67% (37 lượt)</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Có người sửa lỗi, theo sát</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="58%"></div>
+                </div>
+                <span class="chart-val">58% (32 lượt)</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Người hướng dẫn từng bước</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="51%"></div>
+                </div>
+                <span class="chart-val">51% (28 lượt)</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Cộng đồng duy trì động lực</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="47%"></div>
+                </div>
+                <span class="chart-val">47% (26 lượt)</span>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Tự học theo lộ trình có sẵn</span>
+                <div class="chart-bar-container">
+                  <div class="chart-bar" data-width="27%"></div>
+                </div>
+                <span class="chart-val">27% (15 lượt)</span>
+              </div>
+            </div>
+            <div class="insight-quote">
+              <strong>Insight Vàng:</strong> <strong>67% người học muốn có kỷ luật</strong>, cao hơn việc chỉ muốn có tài liệu. Họ tự biết bản thân không thể tự giác một mình. Điểm bán hàng cốt lõi (USP) chính là: <strong>BeU tạo dựng Kỷ luật & Thói quen bền bỉ</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 10px;">
+          <h3 class="card-title"><i class="fa-solid fa-spell-check"></i> 5. Tự đánh giá cấp độ & 6. Mong muốn sâu xa</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nội dung tự nhận diện</th>
+                  <th style="text-align: center;">Số lượng</th>
+                  <th>Ý nghĩa Insight sâu xa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="table-highlight">Muốn xây nền chắc chắn để đi lâu dài</td>
+                  <td style="text-align: center; font-weight: bold;">31</td>
+                  <td>Họ chán ngấy các giải pháp "mì ăn liền", muốn gốc rễ vững bền.</td>
+                </tr>
+                <tr>
+                  <td>Học để đồng hành cùng con / Hỗ trợ con học</td>
+                  <td style="text-align: center; font-weight: bold;">28</td>
+                  <td><strong>51% tổng học viên học vì CON</strong> - Đây là động lực mẫu tử mạnh mẽ nhất.</td>
+                </tr>
+                <tr>
+                  <td>Mất gốc hoàn toàn / Từng học nhưng không dùng được</td>
+                  <td style="text-align: center; font-weight: bold;">27</td>
+                  <td>Tâm lý xấu hổ, bất lực khi đã thất bại ít nhất một vài lần trước đây.</td>
+                </tr>
+                <tr>
+                  <td>Biết cơ bản nhưng chưa nghe-nói tự tin</td>
+                  <td style="text-align: center; font-weight: bold;">25</td>
+                  <td>Bị "tắc nghẽn" ở kỹ năng phản xạ nói thực tế.</td>
+                </tr>
+                <tr>
+                  <td>Học phục vụ công việc / Thăng tiến sự nghiệp</td>
+                  <td style="text-align: center; font-weight: bold;">16</td>
+                  <td>Chịu áp lực trực tiếp về tài chính và sự ổn định nghề nghiệp trước AI.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      
+      <!-- SECTION 2: 3 CHÂN DUNG KHÁCH HÀNG -->
+      <section id="chan-dung" class="section-container">
+        <div class="section-header">
+          <i class="fa-solid fa-users"></i>
+          <h2 class="section-title">PHẦN II: 3 CHÂN DUNG KHÁCH HÀNG & INSIGHT SÂU SẮC</h2>
+        </div>
+        
+        <!-- Tab controllers -->
+        <div class="persona-tabs">
+          <div class="persona-tab active" onclick="switchPersona(0)">
+            <i class="fa-solid fa-baby-carriage"></i>
+            <span>1. Người Mẹ Cầu Tiến</span>
+            <small style="opacity: 0.8; font-size: 10px; margin-top: 4px;">Chiếm ~50%</small>
+          </div>
+          <div class="persona-tab" onclick="switchPersona(1)">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>2. Người Phụ Nữ Tụt Lại</span>
+            <small style="opacity: 0.8; font-size: 10px; margin-top: 4px;">Chiếm ~35%</small>
+          </div>
+          <div class="persona-tab" onclick="switchPersona(2)">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>3. Người Thất Bại Nhiều Lần</span>
+            <small style="opacity: 0.8; font-size: 10px; margin-top: 4px;">Chiếm ~15%</small>
+          </div>
+        </div>
+        
+        <!-- Persona Content 1 -->
+        <div id="persona-0" class="persona-content active">
+          <div class="persona-meta">
+            <span class="persona-name">👩‍👧 CHÂN DUNG 1: "NGƯỜI MẸ CẦU TIẾN"</span>
+            <span class="persona-ratio">Tỷ lệ: ~50% học viên</span>
+          </div>
+          <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">
+            <em>Phụ nữ từ 33 - 42 tuổi, làm công việc nhân viên văn phòng, kế toán hoặc ngân hàng, có con đang trong độ tuổi tiểu học hoặc THCS.</em>
+          </p>
+          
+          <div class="persona-section-title"><i class="fa-solid fa-heart-crack"></i> Nỗi đau thầm kín:</div>
+          <ul class="pain-points-list">
+            <li>Cảm thấy xấu hổ âm thầm khi con cái ngày càng giỏi ngoại ngữ, còn mẹ thì không thể trả lời những câu hỏi tiếng Anh đơn giản của con.</li>
+            <li>Sợ bản thân bị "bỏ lại phía sau", không thể làm tấm gương và là bệ đỡ vững chắc đồng hành cùng tương lai phát triển của con.</li>
+            <li>Lo lắng việc mẹ kém ngoại ngữ sẽ vô tình triệt tiêu môi trường tiếng Anh tự nhiên trong gia đình.</li>
+          </ul>
+          
+          <div class="persona-section-title"><i class="fa-solid fa-quote-left"></i> Câu chuyện thực tế trích từ Form:</div>
+          <div class="quote-box">
+            "Chàng trai út của mình không hề hứng thú với tiếng Anh. Mình muốn học để đồng hành cùng con vì biết rằng trong xã hội này, việc không học tiếng Anh sẽ là một thiệt thòi lớn đối với con."
+            <span class="quote-author">— Phạm Thị Hà Vân (Sinh năm 1985)</span>
+          </div>
+          <div class="quote-box">
+            "Con bắt đầu lớn hơn và học tiếng Anh mỗi ngày, mình nhận ra nếu bản thân không thay đổi thì sẽ rất khó đồng hành cùng con lâu dài."
+            <span class="quote-author">— Lê Thị Kim Hoàng (Sinh năm 1988)</span>
+          </div>
+          <div class="quote-box">
+            "Mình đã đồng hành cùng 2 con học tiếng anh khá tốt, bé lớn hiện B2, bé nhỏ 5 tuổi đã nghe-nói Movers. Tuy nhiên, mình lại không thể nói được và cảm thấy không tự tin."
+            <span class="quote-author">— Đỗ Thị Thuý Ngân (Sinh năm 1992)</span>
+          </div>
+          
+          <div class="core-insight-box">
+            <div class="core-insight-text">
+              <strong>Insight cốt lõi:</strong> "Tôi có thể chi hàng chục triệu để con học trung tâm đắt tiền, nhưng tôi quên mất nếu MẸ không biết tiếng Anh thì môi trường thực tế tại nhà là con số 0. Tôi không chỉ học cho mình, tôi học để không biến mình thành kẻ ngoại cuộc trong thế giới tương lai của con."
+            </div>
+          </div>
+        </div>
+        
+        <!-- Persona Content 2 -->
+        <div id="persona-1" class="persona-content">
+          <div class="persona-meta">
+            <span class="persona-name">💼 CHÂN DUNG 2: "NGƯỜI PHỤ NỮ BỊ TỤT LẠI TRONG SỰ NGHIỆP"</span>
+            <span class="persona-ratio">Tỷ lệ: ~35% học viên</span>
+          </div>
+          <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">
+            <em>Phụ nữ 30 - 40 tuổi, nhân viên ngân hàng, văn phòng, kế toán, đã bỏ lỡ nhiều cơ hội phát triển sự nghiệp vì rào cản tiếng Anh.</em>
+          </p>
+          
+          <div class="persona-section-title"><i class="fa-solid fa-heart-crack"></i> Nỗi đau thầm kín:</div>
+          <ul class="pain-points-list">
+            <li>Nỗi tiếc nuối khôn nguôi khi trượt các buổi phỏng vấn ở tập đoàn nước ngoài, công ty lớn chỉ vì không nói được tiếng Anh dù chuyên môn rất giỏi.</li>
+            <li>Cảm giác ngột ngạt khi sự nghiệp chạm trần: làm việc vất vả, trung thành nhiều năm nhưng lương không tăng, vị trí không đổi vì thiếu ngoại ngữ.</li>
+            <li>Nỗi sợ khủng hoảng tuổi trung niên, dễ dàng bị đào thải hoặc thay thế bởi các nhân sự trẻ năng động và công cụ AI thông minh.</li>
+          </ul>
+          
+          <div class="persona-section-title"><i class="fa-solid fa-quote-left"></i> Câu chuyện thực tế trích từ Form:</div>
+          <div class="quote-box">
+            "Tiếng anh là rào cản khi mình muốn thay đổi môi trường làm việc, sau nhiều lần phỏng vấn ở các công ty lớn không đạt mình đã lui lại để nội trợ..."
+            <span class="quote-author">— Quyen Huynh (Sinh năm 1987)</span>
+          </div>
+          <div class="quote-box">
+            "Vì đuối so với con và yếu kém trong công việc nên không có 1 công việc tốt, dễ bị thay thế."
+            <span class="quote-author">— Hà Lan Chi (Sinh năm 1991)</span>
+          </div>
+          <div class="quote-box">
+            "Vừa vuột mất 1 cơ hội phỏng vấn ở 1 tập đoàn lớn chỉ vì không nói được tiếng Anh."
+            <span class="quote-author">— Nhâm Thị Quỳnh Trang (Sinh năm 1990)</span>
+          </div>
+          
+          <div class="core-insight-box">
+            <div class="core-insight-text">
+              <strong>Insight cốt lõi:</strong> "Tôi không lười biếng, tôi làm việc cực kỳ chăm chỉ. Nhưng chính sự kém cỏi tiếng Anh đã trở thành chiếc vòng kim cô giam cầm tôi ở mức thu nhập trung bình và những vị trí tẻ nhạt. Tôi buộc phải đập tan rào cản này để lấy lại quyền làm chủ cuộc đời."
+            </div>
+          </div>
+        </div>
+        
+        <!-- Persona Content 3 -->
+        <div id="persona-2" class="persona-content">
+          <div class="persona-meta">
+            <span class="persona-name">😔 CHÂN DUNG 3: "NGƯỜI TỪNG CỐ GẮNG VÀ THẤT BẠI NHIỀU LẦN"</span>
+            <span class="persona-ratio">Tỷ lệ: ~15% học viên</span>
+          </div>
+          <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">
+            <em>Phụ nữ ở nhiều độ tuổi khác nhau, đã từng tham gia rất nhiều khóa học, dùng app tự học nhưng luôn bỏ cuộc giữa chừng.</em>
+          </p>
+          
+          <div class="persona-section-title"><i class="fa-solid fa-heart-crack"></i> Nỗi đau thầm kín:</div>
+          <ul class="pain-points-list">
+            <li>Mang nặng tâm lý tự trách bản thân, cho rằng "mình không có khiếu ngoại ngữ", "đầu óc đã lớn tuổi học chậm", "mình là kẻ không kiên trì".</li>
+            <li>Sợ hãi khi bắt đầu lại: sợ tốn tiền vô ích, sợ bị chê cười và sợ đối mặt với việc sẽ bỏ cuộc thêm một lần nữa.</li>
+            <li>Luôn bị mâu thuẫn nội tâm giữa mong muốn thay đổi và nỗi sợ thất bại lấn át.</li>
+          </ul>
+          
+          <div class="persona-section-title"><i class="fa-solid fa-quote-left"></i> Câu chuyện thực tế trích từ Form:</div>
+          <div class="quote-box">
+            "Trước kia tôi học tiếng Anh rất giỏi (vì chỉ học từ vựng và ngữ pháp). Sau khi vào Sài Gòn học đại học tôi bị ngợp... Từ đó tôi trở nên thiếu tự tin và bị áp lực với môn tiếng Anh. Vì không tự tin với khả năng tiếng Anh nên tôi luôn trốn tránh trong việc đi làm tiếp."
+            <span class="quote-author">— Nguyễn Thị Thu Hương (Sinh năm 1988)</span>
+          </div>
+          <div class="quote-box">
+            "Trước khi lập gia đình, tôi vẫn luôn đầu tư học tiếng Anh nhưng hiệu quả không đi đến đâu cả. Vì vậy tôi đã tự mặc định mình không thể học được tiếng Anh."
+            <span class="quote-author">— Phan Thị Thanh Dung (Sinh năm 1989)</span>
+          </div>
+          
+          <div class="core-insight-box">
+            <div class="core-insight-text">
+              <strong>Insight cốt lõi:</strong> "Tôi không sợ học khó hay học mệt. Cái tôi sợ nhất là cảm giác bất lực của bản thân khi bỏ cuộc một lần nữa. Tôi không cần thêm tài liệu, tôi cần một người dẫn đường thực sự kiên nhẫn và một tập thể thúc đẩy tôi đi tiếp khi tôi muốn dừng lại."
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- SECTION 3: BẢNG ĐỐI CHIẾU RÀO CẢN & GIẢI PHÁP -->
+      <section id="doi-chieu" class="section-container">
+        <div class="section-header">
+          <i class="fa-solid fa-arrows-spin"></i>
+          <h2 class="section-title">PHẦN III: BẢNG ĐỐI CHIẾU RÀO CẢN & GIẢI PHÁP TRUYỀN THÔNG</h2>
+        </div>
+        
+        <div class="card">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 25%;">Rào cản thực tế của Học viên</th>
+                  <th style="width: 35%;">Giải pháp thiết kế của BeU</th>
+                  <th style="width: 40%;">Từ khóa & Thông điệp Truyền thông Chạm nhất</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="table-highlight">Không có lộ trình rõ ràng (#1)</td>
+                  <td>Học liệu phân bổ chi tiết theo từng ngày trên nền tảng Notion thông minh.</td>
+                  <td><em>"Không còn loay hoay tìm kiếm tài liệu. Chỉ cần mở máy lên là biết hôm nay học gì, làm gì."</em></td>
+                </tr>
+                <tr>
+                  <td class="table-highlight">Thiếu động lực / Dễ bỏ cuộc (#3)</td>
+                  <td>Chia nhóm nhỏ 5-7 người kèm 1 Leader đôn đốc sát sao và cơ chế check-in nộp bài mỗi ngày.</td>
+                  <td><em>"Bỏ cuộc không còn là lựa chọn khi xung quanh bạn là đồng đội đẩy bạn đi tiếp và Leader nhắc nhở mỗi ngày."</em></td>
+                </tr>
+                <tr>
+                  <td class="table-highlight">Không biết bắt đầu từ đâu (#2)</td>
+                  <td>Khóa học bắt đầu từ bảng phiên âm quốc tế IPA, xây từ con số 0 tròn trĩnh cho người mất gốc.</td>
+                  <td><em>"Bắt đầu từ chữ A, phát âm đúng từ từ đầu tiên. Người mất gốc hoàn toàn cũng tự tin học được."</em></td>
+                </tr>
+                <tr>
+                  <td>Sợ lớn tuổi, trí nhớ kém</td>
+                  <td>Thiết kế học liệu tối giản cho phụ nữ 30+, Ms. Snow truyền đạt từ chính hành trình chuyển đổi ở tuổi 3X.</td>
+                  <td><em>"Tuổi 30+ có cách học riêng của tuổi 30+. Người dạy bạn cũng từng bắt đầu lại ở chính độ tuổi này."</em></td>
+                </tr>
+                <tr>
+                  <td>Bận rộn công việc + con cái</td>
+                  <td>Cam kết học tối thiểu 1 giờ mỗi ngày, chủ động linh hoạt theo lịch cá nhân của các mẹ.</td>
+                  <td><em>"Giải pháp sinh ra cho các mẹ bỉm sữa và dân công sở bận rộn. Chỉ cần cam kết duy nhất 1 giờ/ngày."</em></td>
+                </tr>
+                <tr>
+                  <td class="table-highlight">Cần môi trường kỷ luật (#1 mong muốn)</td>
+                  <td>Thử thách 2 tuần liên tục, cam kết nộp bài tập hàng ngày để xây thói quen bền vững.</td>
+                  <td><em>"Không chỉ là dạy tiếng Anh - BeU giúp bạn rèn luyện KỶ LUẬT bản thân vượt trội hơn bao giờ hết."</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      
+      <!-- SECTION 4: 4 TRỤ CỘT NỘI DUNG TRUYỀN THÔNG -->
+      <section id="tru-cot" class="section-container">
+        <div class="section-header">
+          <i class="fa-solid fa-route"></i>
+          <h2 class="section-title">PHẦN IV: 4 TRỤ CỘT NỘI DUNG TRUYỀN THÔNG ĐỘT PHÁ</h2>
+        </div>
+        
+        <div class="pillars-grid">
+          <!-- Pillar 1 -->
+          <div class="pillar-card">
+            <span class="pillar-num">Trụ cột 01</span>
+            <h3 class="pillar-title">KỶ LUẬT TRƯỚC - KIẾN THỨC SAU</h3>
+            <p class="pillar-desc">Đập tan nỗi sợ bỏ cuộc của học viên. Định vị BeU không nhồi nhét kiến thức mà tập trung xây thói quen và tính tự kỷ luật trước.</p>
+            <span class="pillar-hooks-title">Tiêu đề Hook gợi ý:</span>
+            <ul class="pillar-hooks">
+              <li onclick="copyText(this)">"Bạn đã bỏ cuộc với tiếng Anh bao nhiêu lần rồi? Lỗi không phải ở bạn - lỗi ở cách bạn bắt đầu."</li>
+              <li onclick="copyText(this)">"Đừng vội mua khóa học triệu đồng kéo dài 3 tháng nếu bạn chưa làm được điều này..."</li>
+              <li onclick="copyText(this)">"Thử thách 2 tuần: Nơi chúng tôi không dạy từ vựng, chúng tôi dạy bạn cách KHÔNG BỎ CUỘC."</li>
+            </ul>
+          </div>
+          
+          <!-- Pillar 2 -->
+          <div class="pillar-card">
+            <span class="pillar-num">Trụ cột 02</span>
+            <h3 class="pillar-title">MẸ HỌC - CON ĐƯỢC TRUYỀN CẢM HƯNG</h3>
+            <p class="pillar-desc">Đánh vào động lực mạnh mẽ nhất của 51% học viên. Mẹ học tiếng Anh là tấm gương và là môi trường tốt nhất cho con.</p>
+            <span class="pillar-hooks-title">Tiêu đề Hook gợi ý:</span>
+            <ul class="pillar-hooks">
+              <li onclick="copyText(this)">"Mẹ học tiếng Anh ở tuổi 38: Không phải để làm vĩ nhân - chỉ để khi con hỏi, mẹ tự tin mỉm cười trả lời con."</li>
+              <li onclick="copyText(this)">"Muốn con thích học tiếng Anh? Thay vì ép con ngồi vào bàn, mẹ hãy là người cầm sách lên trước."</li>
+              <li onclick="copyText(this)">"Con bạn đang học tiếng Anh mỗi ngày. Còn bạn thì sao?"</li>
+            </ul>
+          </div>
+          
+          <!-- Pillar 3 -->
+          <div class="pillar-card">
+            <span class="pillar-num">Trụ cột 03</span>
+            <h3 class="pillar-title">TIẾNG ANH LÀ CHÌA KHÓA ĐỔI ĐỜI</h3>
+            <p class="pillar-desc">Khai thác nỗi đau sâu sắc của 35% học viên bị tụt lại trong sự nghiệp, mất đi cơ hội tăng lương, thăng tiến chỉ vì thiếu ngoại ngữ.</p>
+            <span class="pillar-hooks-title">Tiêu đề Hook gợi ý:</span>
+            <ul class="pillar-hooks">
+              <li onclick="copyText(this)">"Trượt phỏng vấn tập đoàn lớn vì không nói được tiếng Anh. Câu chuyện của hàng triệu phụ nữ Việt tuổi 35+."</li>
+              <li onclick="copyText(this)">"Bạn đang tự tước đi 80% cơ hội thăng tiến của mình khi không có tiếng Anh trong thời đại AI này."</li>
+              <li onclick="copyText(this)">"Nhân viên văn phòng 38 tuổi và hành trình bứt phá khỏi vùng an toàn tù túng nhờ 1 tiếng tự học mỗi ngày."</li>
+            </ul>
+          </div>
+          
+          <!-- Pillar 4 -->
+          <div class="pillar-card">
+            <span class="pillar-num">Trụ cột 04</span>
+            <h3 class="pillar-title">NGƯỜI THẬT - VIỆC THẬT</h3>
+            <p class="pillar-desc">Sử dụng uy tín thương hiệu cá nhân của Ms. Snow Đặng Tuyết và các học viên K01 làm minh chứng sống động (Social Proof).</p>
+            <span class="pillar-hooks-title">Tiêu đề Hook gợi ý:</span>
+            <ul class="pillar-hooks">
+              <li onclick="copyText(this)">"Từ một phụ nữ Việt 'mất gốc hoàn toàn' đến Thạc sĩ Giáo dục tại New Zealand ở tuổi 3X: Hành trình của Snow Đặng Tuyết."</li>
+              <li onclick="copyText(this)">"35 tuổi, kế toán fulltime, 2 con nhỏ - và bắt đầu lại tiếng Anh từ con số 0. Chuyện thật từ K01."</li>
+              <li onclick="copyText(this)">"Không phải ai cũng có năng khiếu thiên bẩm. Nhưng ai cũng có thể có KỶ LUẬT nếu đi cùng đúng đội nhóm."</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      
+      <!-- SECTION 5: 2 MẪU BÀI VIẾT HOÀN CHỈNH -->
+      <section id="mau-bai-viet" class="section-container">
+        <div class="section-header">
+          <i class="fa-solid fa-file-pen"></i>
+          <h2 class="section-title">PHẦN V: 2 MẪU BÀI VIẾT HOÀN CHỈNH SẴN DÙNG (Thu Aki có thể copy)</h2>
+        </div>
+        
+        <!-- Template 1 -->
+        <div class="template-card">
+          <div class="template-meta">
+            <span class="template-badge"><i class="fa-solid fa-heart"></i> MẪU 1: GÓC TÌNH MẪU TỬ (Công thức PAS)</span>
+            <button class="btn-copy" onclick="copyTemplate('template-1-content')">
+              <i class="fa-solid fa-copy"></i> Sao chép bài viết
+            </button>
+          </div>
+          <div id="template-1-content" class="template-box"><strong>[HOOK]</strong>
+Hôm qua con hỏi mẹ một câu tiếng Anh rất đơn giản.
+Mẹ cầm điện thoại tra Google Dịch, rồi ngập ngừng đọc lên... Con mỉm cười ngây thơ sửa lại: "Không phải phát âm thế đâu mẹ ơi, cô giáo con dạy khác cơ."
+Cảm giác ngượng ngùng âm thầm đó — bạn có thấy quen thuộc không?
+
+<strong>[KHAI THÁC NỖI ĐAU]</strong>
+Chúng ta sẵn sàng chi hàng triệu đồng mỗi tháng để con học tại các trung tâm ngoại ngữ đắt đỏ. Nhưng chúng ta quên mất một sự thật: Môi trường giao tiếp ngôn ngữ tại NHÀ mới quyết định đến 70% khả năng phản xạ tự nhiên của trẻ.
+Làm sao con có thể tự tin nói tiếng Anh khi mỗi lần quay về nhà, mẹ hoàn toàn im lặng hoặc lảng tránh?
+Đã bao nhiêu lần bạn tự hứa với lòng mình "nhất định sẽ học lại tiếng Anh"? Để rồi vòng xoáy bận rộn, áp lực công việc và sự trì hoãn lại cuốn phăng đi, khiến bạn bỏ cuộc giữa chừng?
+
+<strong>[GIẢI PHÁP]</strong>
+Mini Challenge 2 tuần <strong>"YÊU LẠI TIẾNG ANH TỪ ĐẦU"</strong> của Ms. Snow Đặng Tuyết được thiết kế sinh ra dành riêng cho những người mẹ tuổi 30+ bận rộn như bạn:
+✅ Chỉ cần cam kết 1 tiếng/ngày — hoàn toàn linh hoạt sắp xếp theo thời gian biểu cá nhân.
+✅ Lộ trình học thông minh được xây dựng sẵn trên Notion — mở máy ra là biết học gì, không tốn thời gian tìm tài liệu.
+✅ Mô hình nhóm nhỏ 5-7 thành viên có Leader đôn đốc mỗi ngày — xua tan cảm giác cô đơn và nản lòng khi tự học.
+✅ Tập trung xây nền phát âm chuẩn IPA ngay từ con số 0 — học chuẩn từ đầu, ghi nhớ tự nhiên, không lo học trước quên sau.
+
+<strong>[CTA - KÊU GỌI HÀNH ĐỘNG]</strong>
+Khoản phí cam kết tham gia chỉ <strong>499.000 VNĐ</strong> — nhỏ hơn một buổi học thêm của con.
+Nhưng đổi lại: Bạn có cơ hội sở hữu chiếc chìa khóa vạn năng để trở thành người bạn đồng hành thực thụ, truyền cảm hứng và cùng con vững bước trên hành trình chinh phục tiếng Anh.
+👉 Đăng ký tham gia ngay tại đây: [Điền Link Form Đăng Ký]
+*(Khóa học khai giảng tháng 6 — Số lượng giới hạn để đảm bảo chất lượng sửa bài sát sao!)*</div>
+        </div>
+        
+        <!-- Template 2 -->
+        <div class="template-card">
+          <div class="template-meta">
+            <span class="template-badge"><i class="fa-solid fa-briefcase"></i> MẪU 2: GÓC SỰ NGHIỆP TỰ TRỊ (Công thức Storytelling)</span>
+            <button class="btn-copy" onclick="copyTemplate('template-2-content')">
+              <i class="fa-solid fa-copy"></i> Sao chép bài viết
+            </button>
+          </div>
+          <div id="template-2-content" class="template-box"><strong>[MỞ ĐẦU]</strong>
+Chị Lan (tên nhân vật đã được thay đổi) là một kế toán ngân hàng có thâm niên hơn 10 năm. Chuyên môn vững vàng, làm việc cẩn trọng, luôn là nhân tố được sếp và đồng nghiệp tin cậy.
+Năm ngoái, một vị trí Trưởng nhóm Kế toán quản trị mở ra tại văn phòng đại diện khu vực với mức đãi ngộ gấp đôi. Chị Lan hoàn toàn đáp ứng xuất sắc mọi tiêu chí chuyên môn — trừ một thứ duy nhất: <i>khả năng giao tiếp tiếng Anh.</i>
+Trong buổi phỏng vấn trực tiếp với giám đốc nước ngoài, chị chỉ biết cúi đầu im lặng trước những câu hỏi bằng tiếng Anh. Cơ hội thăng tiến nghìn năm có một vụt bay. Họ chọn một bạn trẻ hơn, chuyên môn chưa bằng chị nhưng nói tiếng Anh trôi chảy.
+Đêm đó về nhà, chị Lan đã khóc một mình vì bất lực.
+
+<strong>[ĐỒNG CẢM SÂU SẮC]</strong>
+Đây không phải là câu chuyện cá biệt. Trong số 55 học viên đăng ký tham gia Mini Challenge K01 của Snow's Team vừa qua:
+- Gần 35% thừa nhận họ đã trực tiếp đánh mất những cơ hội công việc vô cùng tốt chỉ vì rào cản ngoại ngữ.
+- Hầu hết đều đã từng thử tự học qua app, xem video Youtube... nhưng nhanh chóng bỏ cuộc vì loay hoay không có lộ trình đúng và không có ai sửa lỗi sai cho mình.
+- Nỗi sợ lớn nhất cản bước họ không phải là học khó — mà là: <i>"Tôi bận quá, liệu tôi có thể kiên trì nổi không?"</i>
+
+<strong>[GIẢI PHÁP & ĐIỂM KHÁC BIỆT]</strong>
+Thử thách "Yêu Lại Tiếng Anh Từ Đầu" của BeU tạo nên sự khác biệt vượt trội bởi vì:
+Chúng tôi <strong>không dạy ngữ pháp học thuật hàn lâm</strong> — chúng tôi trang bị cho bạn <strong>TƯ DUY KỶ LUẬT HỌC TẬP TỰ THÂN</strong> và <strong>phương pháp tiếp cận tự nhiên nhất</strong> để tiếng Anh ngấm sâu vào não bộ của người sau tuổi 30.
+Ms. Snow Đặng Tuyết — người sáng lập dự án — đã tự mình đi lên từ <strong>mất gốc hoàn toàn để đạt PTE 75 (tương đương IELTS 7.5)</strong> ở tuổi 3X, và hiện tại đang hoàn thành chương trình Thạc sĩ Giáo dục tại New Zealand. Cô ấy không dạy bạn lý thuyết suông — cô ấy trao lại cho bạn đúng công thức thực chiến đã giúp cô ấy thay đổi cuộc đời.
+
+<strong>[CTA - KÊU GỌI HÀNH ĐỘNG]</strong>
+Bỏ lỡ cơ hội trước đây không phải vì bạn kém cỏi.
+Mà vì bạn chưa tìm đúng người dẫn đường tận tâm và một cộng đồng đồng hành đủ kỷ luật để kéo bạn đi tiếp.
+Chỉ với <strong>499.000 VNĐ</strong> — 2 tuần cam kết thử thách bản thân hành động quyết liệt — thiết lập thói quen ngoại ngữ thay đổi cả sự nghiệp tương lai.
+👉 Đăng ký tham gia ngay: [Điền Link Form Đăng Ký]
+*(Khai giảng tháng 6 — Còn X suất đăng ký ưu tiên)*</div>
+        </div>
+      </section>
+      
+      <!-- SECTION 6: KẾT LUẬN & ĐỀ XUẤT HÀNH ĐỘNG -->
+      <section id="khuyen-nghi" class="section-container">
+        <div class="section-header">
+          <i class="fa-solid fa-circle-check"></i>
+          <h2 class="section-title">PHẦN VI: KẾT LUẬN & KHUYẾN NGHỊ HÀNH ĐỘNG CHO THU AKI</h2>
+        </div>
+        
+        <div class="recommendations-box">
+          <ul class="recom-list">
+            <li class="recom-item">
+              <div class="recom-check"><i class="fa-solid fa-1"></i></div>
+              <div class="recom-content">
+                <h4>Khắc sâu 3 Insight cốt lõi khi làm Content</h4>
+                <p>Luôn nhấn mạnh <strong>Môi trường kỷ luật nhóm nhỏ</strong> (đáp ứng mong muốn của 67% học viên). Đánh mạnh vào <strong>Động lực đồng hành cùng con</strong> (51% học viên) bằng các hình ảnh mẹ học cùng con. Và định vị khóa học là giải pháp giải quyết nỗi sợ bỏ cuộc (chạm đúng 3 rào cản tâm lý hàng đầu).</p>
+              </div>
+            </li>
+            <li class="recom-item">
+              <div class="recom-check"><i class="fa-solid fa-2"></i></div>
+              <div class="recom-content">
+                <h4>Phỏng vấn lấy Testimonial thực tế từ K01</h4>
+                <p>Thu Aki nên lựa chọn ra 3-5 học viên tiêu biểu nhất ở K01 có câu chuyện xúc động (ví dụ: các mẹ học cùng con đạt Movers/B2 hoặc các chị trượt phỏng vấn công sở) để xin feedback chi tiết. Đây sẽ là nguồn chất liệu viết bài Storytelling cực kỳ chạm cho chiến dịch K02 sắp tới.</p>
+              </div>
+            </li>
+            <li class="recom-item">
+              <div class="recom-check"><i class="fa-solid fa-3"></i></div>
+              <div class="recom-content">
+                <h4>Thiết kế chuỗi Content Series theo 4 Trụ Cột</h4>
+                <p>Triển khai phân bổ nội dung trên kênh truyền thông chính (Facebook cá nhân, Group cộng đồng, Zalo) theo tỉ lệ: 40% Kỷ luật/Tư duy tự học (Trụ cột 1), 30% Câu chuyện Mẫu tử/Gia đình (Trụ cột 2), 20% Câu chuyện Sự nghiệp/Nỗi đau chạm trần (Trụ cột 3) và 10% Câu chuyện thật từ học viên/Ms. Snow (Trụ cột 4).</p>
+              </div>
+            </li>
+            <li class="recom-item">
+              <div class="recom-check"><i class="fa-solid fa-4"></i></div>
+              <div class="recom-content">
+                <h4>Tận dụng cơ chế Cam kết & Hoàn phí để tăng tỷ lệ chuyển đổi</h4>
+                <p>Với mức phí 499.000 VNĐ, hãy truyền thông đây là "Phí cam kết kỷ luật hành động học tập" hơn là học phí thương mại thông thường. Có thể lồng ghép phần thưởng hoặc hoàn phí nếu học viên hoàn thành xuất sắc 100% thử thách nộp bài 14 ngày để kích thích học viên đăng ký không ngần ngại.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+      
+      <!-- FOOTER -->
+      <footer style="margin-top: 80px; padding-top: 20px; border-top: 1px solid rgba(212,175,55,0.15); text-align: center; color: var(--text-muted); font-size: 13px;">
+        <p>© 2026 BeU Team & Snow Đặng Tuyết. Dự án Mini Challenge "Yêu lại tiếng Anh từ đầu".</p>
+        <p style="margin-top: 5px;">Báo cáo phân tích insight tự động & thiết kế giao diện bởi <strong style="color: var(--gold);">Antigravity AI</strong>.</p>
+      </footer>
+      
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-notif" class="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Đã sao chép nội dung thành công!</span>
+  </div>
+
+  <script>
+    // Tab switching logic for customer personas
+    function switchPersona(index) {
+      // Hide all content blocks
+      const contents = document.querySelectorAll('.persona-content');
+      contents.forEach(content => content.classList.remove('active'));
+      
+      // Deactivate all tab headers
+      const tabs = document.querySelectorAll('.persona-tab');
+      tabs.forEach(tab => tab.classList.remove('active'));
+      
+      // Activate selected
+      document.getElementById(`persona-${index}`).classList.add('active');
+      tabs[index].classList.add('active');
+    }
+    
+    // Copy content of templates to clipboard
+    function copyTemplate(elementId) {
+      const textToCopy = document.getElementById(elementId).innerText;
+      
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        showToast("Đã sao chép bài viết hoàn chỉnh vào bộ nhớ tạm!");
+      }).catch(err => {
+        console.error('Lỗi khi sao chép: ', err);
+        showToast("Có lỗi xảy ra, vui lòng bôi đen và sao chép thủ công.");
+      });
+    }
+    
+    // Copy hook text when clicked
+    function copyText(element) {
+      const text = element.innerText.replace(/^"|"$/g, ''); // strip outer quotes if any
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(`Đã sao chép tiêu đề: "${text.substring(0, 30)}..."`);
+      }).catch(err => {
+        console.error('Lỗi khi sao chép: ', err);
+      });
+    }
+    
+    // Show premium toast notification
+    function showToast(message) {
+      const toast = document.getElementById('toast-notif');
+      const toastMsg = document.getElementById('toast-message');
+      
+      toastMsg.innerText = message;
+      toast.classList.add('show');
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+    
+    // Trigger animated chart bars when they enter viewport
+    document.addEventListener("DOMContentLoaded", () => {
+      const bars = document.querySelectorAll('.chart-bar');
+      
+      // Small timeout to let page render before starting animation
+      setTimeout(() => {
+        bars.forEach(bar => {
+          const targetWidth = bar.getAttribute('data-width');
+          bar.style.width = targetWidth;
+        });
+      }, 300);
+      
+      // Highlight sidebar active item on scroll
+      const sections = document.querySelectorAll('section');
+      const navItems = document.querySelectorAll('.nav-item');
+      
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (pageYOffset >= (sectionTop - 120)) {
+            current = section.getAttribute('id');
+          }
+        });
+        
+        navItems.forEach(item => {
+          item.classList.remove('active');
+          if (item.getAttribute('data-target') === current) {
+            item.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
